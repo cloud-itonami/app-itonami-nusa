@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-nusa
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.nusaritualhempheritage.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-nusa")
+  (:iri-base "https://itonami.cloud/ns/nusa-ritual-hemp-heritage#")
+
+  (class :nusa-ritual-hemp-heritage/HempCultivar
+    (:extends [:kotoba/Resource])
+    (:implements [:nusa-ritual-hemp-heritage/DomainGovernedArtifact])
+    (:primary-key :nusa-ritual-hemp-heritage/entityId)
+    (:required [:nusa-ritual-hemp-heritage/entityId :nusa-ritual-hemp-heritage/cultivarName :nusa-ritual-hemp-heritage/thcContentPercent :nusa-ritual-hemp-heritage/heritageLineage :nusa-ritual-hemp-heritage/cultivationSuitability :nusa-ritual-hemp-heritage/registrationDate :nusa-ritual-hemp-heritage/isHeritageStrain])
+    (:invariant "thcContentPercent must be below the legal low-THC threshold and cultivarName must be non-empty.")
+    (:meaning "S-form specification for hemp cultivar entities, enforcing low-THC threshold and heritage lineage constraints."))
+
+  (class :nusa-ritual-hemp-heritage/HeritageRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:nusa-ritual-hemp-heritage/DomainGovernedArtifact])
+    (:primary-key :nusa-ritual-hemp-heritage/entityId)
+    (:required [:nusa-ritual-hemp-heritage/entityId :nusa-ritual-hemp-heritage/historicalPeriod :nusa-ritual-hemp-heritage/culturalSignificance :nusa-ritual-hemp-heritage/archiveReference :nusa-ritual-hemp-heritage/ingestionTimestamp :nusa-ritual-hemp-heritage/isVerified])
+    (:invariant "archiveReference must match the pattern 'archive:[a-z0-9]+:[a-z0-9]+' and isVerified cannot be true without a valid archiveReference.")
+    (:meaning "S-form specification for heritage records, ensuring archival reference validity and verification state consistency."))
+
+  (class :nusa-ritual-hemp-heritage/RitualArtifact
+    (:extends [:kotoba/Resource])
+    (:implements [:nusa-ritual-hemp-heritage/DomainGovernedArtifact])
+    (:primary-key :nusa-ritual-hemp-heritage/entityId)
+    (:required [:nusa-ritual-hemp-heritage/entityId :nusa-ritual-hemp-heritage/artifactName :nusa-ritual-hemp-heritage/ritualFunction :nusa-ritual-hemp-heritage/materialProvenance :nusa-ritual-hemp-heritage/ceremonialContext :nusa-ritual-hemp-heritage/creationDate :nusa-ritual-hemp-heritage/isCeremoniallyActive])
+    (:invariant "materialProvenance must contain 'hemp' or '麻' and ceremonialContext must be one of the approved Shinto ritual categories.")
+    (:meaning "S-form specification for ritual artifacts, constraining material provenance to hemp-derived sources and ceremonial context to valid Shinto c"))
+
+  (class :nusa-ritual-hemp-heritage/CultivationLicensePlan
+    (:extends [:kotoba/Resource])
+    (:implements [:nusa-ritual-hemp-heritage/DomainGovernedArtifact])
+    (:primary-key :nusa-ritual-hemp-heritage/entityId)
+    (:required [:nusa-ritual-hemp-heritage/entityId :nusa-ritual-hemp-heritage/licenseTier :nusa-ritual-hemp-heritage/charterComplianceStatus :nusa-ritual-hemp-heritage/filingStatus :nusa-ritual-hemp-heritage/stateMachineState :nusa-ritual-hemp-heritage/planStartDate :nusa-ritual-hemp-heritage/isCharterClean])
+    (:invariant "stateMachineState must be one of the defined states and isCharterClean must be true before any state transition beyond 'draft'.")
+    (:meaning "S-form specification for cultivation license plans, enforcing state machine transition rules and charter compliance gates."))
+
+  (class :nusa-ritual-hemp-heritage/FiberProvenance
+    (:extends [:kotoba/Resource])
+    (:implements [:nusa-ritual-hemp-heritage/DomainGovernedArtifact])
+    (:primary-key :nusa-ritual-hemp-heritage/entityId)
+    (:required [:nusa-ritual-hemp-heritage/entityId :nusa-ritual-hemp-heritage/fiberGrade :nusa-ritual-hemp-heritage/cultivationSource :nusa-ritual-hemp-heritage/processingSteps :nusa-ritual-hemp-heritage/supplyChainIntegrityScore :nusa-ritual-hemp-heritage/provenanceTimestamp :nusa-ritual-hemp-heritage/isChainVerified])
+    (:invariant "supplyChainIntegrityScore must be between 0.0 and 1.0 and cultivationSource must reference a registered HempCultivar entityId.")
+    (:meaning "S-form specification for fiber provenance records, ensuring supply chain integrity score bounds and cultivation source validity."))
+
+  (class :nusa-ritual-hemp-heritage/RiteSupplyChain
+    (:extends [:kotoba/Resource])
+    (:implements [:nusa-ritual-hemp-heritage/DomainGovernedArtifact])
+    (:primary-key :nusa-ritual-hemp-heritage/entityId)
+    (:required [:nusa-ritual-hemp-heritage/entityId :nusa-ritual-hemp-heritage/supplyPathwayName :nusa-ritual-hemp-heritage/ritualCalendarEvent :nusa-ritual-hemp-heritage/supplyVolume :nusa-ritual-hemp-heritage/lastSupplyDate :nusa-ritual-hemp-heritage/isCeremoniallyApproved])
+    (:invariant "isCeremoniallyApproved can only be true if all linked RitualArtifact and FiberProvenance records have isChainVerified or isVerified set to t")
+    (:meaning "S-form specification for rite supply chains, constraining ceremonial approval to pathways with verified artifact and fiber provenance links."))
+
+  (relation :nusa-ritual-hemp-heritage/cultivarHeritageLink
+    (:from :nusa-ritual-hemp-heritage/HempCultivar)
+    (:to :nusa-ritual-hemp-heritage/HeritageRecord)
+    (:foreign-key :nusa-ritual-hemp-heritage/entityId))
+
+  (relation :nusa-ritual-hemp-heritage/heritageRitualArtifactLink
+    (:from :nusa-ritual-hemp-heritage/HeritageRecord)
+    (:to :nusa-ritual-hemp-heritage/RitualArtifact)
+    (:foreign-key :nusa-ritual-hemp-heritage/entityId))
+
+  (relation :nusa-ritual-hemp-heritage/cultivarLicensePlanLink
+    (:from :nusa-ritual-hemp-heritage/HempCultivar)
+    (:to :nusa-ritual-hemp-heritage/CultivationLicensePlan)
+    (:foreign-key :nusa-ritual-hemp-heritage/entityId))
+
+  (relation :nusa-ritual-hemp-heritage/fiberProvenanceRiteSupplyLink
+    (:from :nusa-ritual-hemp-heritage/FiberProvenance)
+    (:to :nusa-ritual-hemp-heritage/RiteSupplyChain)
+    (:foreign-key :nusa-ritual-hemp-heritage/entityId))
+
+  (relation :nusa-ritual-hemp-heritage/ritualArtifactRiteSupplyLink
+    (:from :nusa-ritual-hemp-heritage/RitualArtifact)
+    (:to :nusa-ritual-hemp-heritage/RiteSupplyChain)
+    (:foreign-key :nusa-ritual-hemp-heritage/entityId))
+
+  (action :nusa-ritual-hemp-heritage/register-heritage-cultivar
+    (:target :nusa-ritual-hemp-heritage/HempCultivar)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new hemp cultivar with low-THC classification and heritage lineage metadata, gated by charter compliance checks."))
+
+  (action :nusa-ritual-hemp-heritage/ingest-heritage-record
+    (:target :nusa-ritual-hemp-heritage/HeritageRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Ingests a new heritage record from archival sources, triggering verification workflow and linking to associated cultivars."))
+
+  (action :nusa-ritual-hemp-heritage/catalog-ritual-artifact
+    (:target :nusa-ritual-hemp-heritage/RitualArtifact)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new ritual artifact catalog entry with provenance, ceremonial context, and heritage record linkage."))
+
+  (action :nusa-ritual-hemp-heritage/advance-license-plan-state
+    (:target :nusa-ritual-hemp-heritage/CultivationLicensePlan)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Transitions the cultivation license plan state machine to the next state, enforcing charter gates and signature requirements."))
+
+  (action :nusa-ritual-hemp-heritage/verify-fiber-provenance-chain
+    (:target :nusa-ritual-hemp-heritage/FiberProvenance)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiates verification of the full fiber provenance chain, updating integrity score and chain verification status."))
+
+  (action :nusa-ritual-hemp-heritage/approve-rite-supply-pathway
+    (:target :nusa-ritual-hemp-heritage/RiteSupplyChain)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Approves a ceremonial supply pathway for use, validating charter compliance and linking to approved ritual artifacts and fiber provenances."))
+
+)
