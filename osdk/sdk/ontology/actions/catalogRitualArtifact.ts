@@ -11,28 +11,28 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace catalogRitualArtifact {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    artifactName: {
-      displayName: 'ArtifactName';
+    artifactType: {
+      displayName: 'ArtifactType';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    ceremonialContext: {
-      displayName: 'CeremonialContext';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
       type: 'string';
+    };
+    catalogDate: {
+      displayName: 'CatalogDate';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
     };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
-      type: 'timestamp';
-    };
-    creationDate: {
-      displayName: 'CreationDate';
-      multiplicity: false;
-      nullable: true;
       type: 'timestamp';
     };
     egressPermitted: {
@@ -59,16 +59,28 @@ export namespace catalogRitualArtifact {
       nullable: false;
       type: 'string';
     };
-    isCeremoniallyActive: {
-      displayName: 'IsCeremoniallyActive';
+    materialSource: {
+      displayName: 'MaterialSource';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
-    materialProvenance: {
-      displayName: 'MaterialProvenance';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'string';
+    };
+    preservationStatus: {
+      displayName: 'PreservationStatus';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     ritualFunction: {
@@ -92,16 +104,16 @@ export namespace catalogRitualArtifact {
   };
 
   /**
-   * Creates a new ritual artifact catalog entry with provenance, ceremonial context, and heritage record linkage.
+   * Registers a new ritual artifact into the ontology with material source, heritage linkage, and preservation classification.
    */
   export interface Params {
-    readonly artifactName: ActionParam.PrimitiveType<'string'>;
+    readonly artifactType: ActionParam.PrimitiveType<'string'>;
 
-    readonly ceremonialContext?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly catalogDate: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
-
-    readonly creationDate?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -111,9 +123,13 @@ export namespace catalogRitualArtifact {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isCeremoniallyActive?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly materialSource?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly materialProvenance: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly preservationStatus?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly ritualFunction: ActionParam.PrimitiveType<'string'>;
 
@@ -125,7 +141,7 @@ export namespace catalogRitualArtifact {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Creates a new ritual artifact catalog entry with provenance, ceremonial context, and heritage record linkage.
+     * Registers a new ritual artifact into the ontology with material source, heritage linkage, and preservation classification.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: catalogRitualArtifact.Params,
@@ -140,22 +156,24 @@ export namespace catalogRitualArtifact {
 }
 
 /**
- * Creates a new ritual artifact catalog entry with provenance, ceremonial context, and heritage record linkage.
+ * Registers a new ritual artifact into the ontology with material source, heritage linkage, and preservation classification.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} artifactName
- * @param {ActionParam.PrimitiveType<"string">} [ceremonialContext]
+ * @param {ActionParam.PrimitiveType<"string">} artifactType
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} catalogDate
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"timestamp">} [creationDate]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isCeremoniallyActive]
- * @param {ActionParam.PrimitiveType<"string">} materialProvenance
+ * @param {ActionParam.PrimitiveType<"string">} [materialSource]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [preservationStatus]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} ritualFunction
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -163,7 +181,7 @@ export namespace catalogRitualArtifact {
 export interface catalogRitualArtifact extends ActionDefinition<catalogRitualArtifact.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'catalogRitualArtifact';
-    description: 'Creates a new ritual artifact catalog entry with provenance, ceremonial context, and heritage record linkage.';
+    description: 'Registers a new ritual artifact into the ontology with material source, heritage linkage, and preservation classification.';
     displayName: 'Catalog Ritual Artifact';
     modifiedEntities: {
       RitualArtifact: {

@@ -1,8 +1,9 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { HeritageRecord } from './HeritageRecord.js';
 import type { CultivationLicensePlan } from './CultivationLicensePlan.js';
+import type { HeritageRecord } from './HeritageRecord.js';
+import type { RiteSupplyChain } from './RiteSupplyChain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,26 +19,35 @@ import type {
 
 export namespace HempCultivar {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'cultivarName'
-    | 'cultivationSuitability'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
+    | 'fiberYieldTonsPerHectare'
     | 'governanceStatus'
-    | 'heritageLineage'
-    | 'isHeritageStrain'
+    | 'heritageSignificance'
+    | 'ontologyVerificationState'
     | 'registrationDate'
-    | 'thcContentPercent'
+    | 'repositoryAnchorId'
+    | 'thcCeilingPercent'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly heritageRecords: HeritageRecord.ObjectSet;
-    readonly licensePlans: CultivationLicensePlan.ObjectSet;
+    readonly heritageRecords: $SingleLinkAccessor<HeritageRecord>;
+    readonly licensePlans: $SingleLinkAccessor<CultivationLicensePlan>;
+    readonly supplyPathways: RiteSupplyChain.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -50,12 +60,6 @@ export namespace HempCultivar {
      *   display name: 'CultivarName'
      */
     readonly cultivarName: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'CultivationSuitability'
-     */
-    readonly cultivationSuitability: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -77,21 +81,27 @@ export namespace HempCultivar {
     /**
      *   property status: active
      *
+     *   display name: 'FiberYieldTonsPerHectare'
+     */
+    readonly fiberYieldTonsPerHectare: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'HeritageLineage'
+     *   display name: 'HeritageSignificance'
      */
-    readonly heritageLineage: $PropType['string'] | undefined;
+    readonly heritageSignificance: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsHeritageStrain'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isHeritageStrain: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -101,9 +111,15 @@ export namespace HempCultivar {
     /**
      *   property status: active
      *
-     *   display name: 'ThcContentPercent'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly thcContentPercent: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ThcCeilingPercent'
+     */
+    readonly thcCeilingPercent: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -146,7 +162,7 @@ export interface HempCultivar extends $ObjectTypeDefinition {
     strictProps: HempCultivar.StrictProps;
     requiredProps: 'entityId';
     apiName: 'HempCultivar';
-    description: 'A registered hemp cultivar with low-THC classification, heritage lineage, and cultivation suitability metadata.';
+    description: 'A registered hemp cultivar with heritage significance, low-THC classification, and cultivation suitability metadata.';
     displayName: 'Hemp Cultivar';
     icon: {
       type: 'blueprint';
@@ -155,19 +171,26 @@ export interface HempCultivar extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      heritageRecords: $ObjectMetadata.Link<HeritageRecord, true>;
-      licensePlans: $ObjectMetadata.Link<CultivationLicensePlan, true>;
+      heritageRecords: $ObjectMetadata.Link<HeritageRecord, false>;
+      licensePlans: $ObjectMetadata.Link<CultivationLicensePlan, false>;
+      supplyPathways: $ObjectMetadata.Link<RiteSupplyChain, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -180,12 +203,6 @@ export interface HempCultivar extends $ObjectTypeDefinition {
        *   display name: 'CultivarName'
        */
       cultivarName: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CultivationSuitability'
-       */
-      cultivationSuitability: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -207,21 +224,27 @@ export interface HempCultivar extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'FiberYieldTonsPerHectare'
+       */
+      fiberYieldTonsPerHectare: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'HeritageLineage'
+       *   display name: 'HeritageSignificance'
        */
-      heritageLineage: $PropertyDef<'string', 'nullable', 'single'>;
+      heritageSignificance: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsHeritageStrain'
+       *   display name: 'OntologyVerificationState'
        */
-      isHeritageStrain: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,9 +254,15 @@ export interface HempCultivar extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ThcContentPercent'
+       *   display name: 'RepositoryAnchorId'
        */
-      thcContentPercent: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ThcCeilingPercent'
+       */
+      thcCeilingPercent: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *

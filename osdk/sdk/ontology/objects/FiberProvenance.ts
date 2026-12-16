@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { RiteSupplyChain } from './RiteSupplyChain.js';
+import type { RitualArtifact } from './RitualArtifact.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,37 +17,45 @@ import type {
 
 export namespace FiberProvenance {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'chainVerified'
     | 'createdAt'
-    | 'cultivationSource'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'fiberGrade'
     | 'governanceStatus'
-    | 'isChainVerified'
-    | 'processingSteps'
-    | 'provenanceTimestamp'
-    | 'supplyChainIntegrityScore'
+    | 'lastVerifiedAt'
+    | 'ontologyVerificationState'
+    | 'originPrefecture'
+    | 'processingStage'
+    | 'repositoryAnchorId'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verificationDigest';
 
   export interface Links {
-    readonly riteSupplyChains: RiteSupplyChain.ObjectSet;
+    readonly artifacts: $SingleLinkAccessor<RitualArtifact>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CreatedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly createdAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CultivationSource'
+     *   display name: 'ChainVerified'
      */
-    readonly cultivationSource: $PropType['string'] | undefined;
+    readonly chainVerified: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CreatedAt'
+     */
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -69,39 +77,39 @@ export namespace FiberProvenance {
     /**
      *   property status: active
      *
-     *   display name: 'FiberGrade'
-     */
-    readonly fiberGrade: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsChainVerified'
+     *   display name: 'LastVerifiedAt'
      */
-    readonly isChainVerified: $PropType['boolean'] | undefined;
+    readonly lastVerifiedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProcessingSteps'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly processingSteps: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProvenanceTimestamp'
+     *   display name: 'OriginPrefecture'
      */
-    readonly provenanceTimestamp: $PropType['timestamp'] | undefined;
+    readonly originPrefecture: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SupplyChainIntegrityScore'
+     *   display name: 'ProcessingStage'
      */
-    readonly supplyChainIntegrityScore: $PropType['double'] | undefined;
+    readonly processingStage: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -114,6 +122,12 @@ export namespace FiberProvenance {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerificationDigest'
+     */
+    readonly verificationDigest: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -144,8 +158,8 @@ export interface FiberProvenance extends $ObjectTypeDefinition {
     strictProps: FiberProvenance.StrictProps;
     requiredProps: 'entityId';
     apiName: 'FiberProvenance';
-    description: 'A provenance chain record for industrial hemp fiber, tracking cultivation source, processing steps, and supply chain integrity.';
-    displayName: 'Fiber Provenance';
+    description: 'A verifiable provenance chain for industrial hemp fiber, tracking origin through processing to final artifact.';
+    displayName: 'Fiber Provenance Chain';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,13 +167,13 @@ export interface FiberProvenance extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      riteSupplyChains: $ObjectMetadata.Link<RiteSupplyChain, true>;
+      artifacts: $ObjectMetadata.Link<RitualArtifact, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -168,15 +182,21 @@ export interface FiberProvenance extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CreatedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CultivationSource'
+       *   display name: 'ChainVerified'
        */
-      cultivationSource: $PropertyDef<'string', 'nullable', 'single'>;
+      chainVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CreatedAt'
+       */
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -198,39 +218,39 @@ export interface FiberProvenance extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FiberGrade'
-       */
-      fiberGrade: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsChainVerified'
+       *   display name: 'LastVerifiedAt'
        */
-      isChainVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      lastVerifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProcessingSteps'
+       *   display name: 'OntologyVerificationState'
        */
-      processingSteps: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProvenanceTimestamp'
+       *   display name: 'OriginPrefecture'
        */
-      provenanceTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      originPrefecture: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SupplyChainIntegrityScore'
+       *   display name: 'ProcessingStage'
        */
-      supplyChainIntegrityScore: $PropertyDef<'double', 'nullable', 'single'>;
+      processingStage: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -243,6 +263,12 @@ export interface FiberProvenance extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerificationDigest'
+       */
+      verificationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.FiberProvenance';
     status: 'ACTIVE';

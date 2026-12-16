@@ -2,7 +2,6 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { HempCultivar } from './HempCultivar.js';
-import type { RitualArtifact } from './RitualArtifact.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,31 +17,33 @@ import type {
 
 export namespace HeritageRecord {
   export type PropertyKeys =
-    | 'archiveReference'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'culturalSignificance'
+    | 'crossReferenceCount'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'historicalPeriod'
-    | 'ingestionTimestamp'
-    | 'isVerified'
+    | 'ingestionDate'
+    | 'ingestionStatus'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'sourceArchive'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly cultivars: $SingleLinkAccessor<HempCultivar>;
-    readonly ritualArtifacts: RitualArtifact.ObjectSet;
+    readonly documentedCultivars: HempCultivar.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ArchiveReference'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly archiveReference: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -52,9 +53,9 @@ export namespace HeritageRecord {
     /**
      *   property status: active
      *
-     *   display name: 'CulturalSignificance'
+     *   display name: 'CrossReferenceCount'
      */
-    readonly culturalSignificance: $PropType['string'] | undefined;
+    readonly crossReferenceCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -88,15 +89,33 @@ export namespace HeritageRecord {
     /**
      *   property status: active
      *
-     *   display name: 'IngestionTimestamp'
+     *   display name: 'IngestionDate'
      */
-    readonly ingestionTimestamp: $PropType['timestamp'] | undefined;
+    readonly ingestionDate: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsVerified'
+     *   display name: 'IngestionStatus'
      */
-    readonly isVerified: $PropType['boolean'] | undefined;
+    readonly ingestionStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SourceArchive'
+     */
+    readonly sourceArchive: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +158,7 @@ export interface HeritageRecord extends $ObjectTypeDefinition {
     strictProps: HeritageRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'HeritageRecord';
-    description: "A datafied record of Japan's ritual and industrial hemp heritage, including historical usage, cultural significance, and archival references.";
+    description: "An ingested record of Japan's ritual and industrial hemp heritage, bridging historical documentation with current cultivation knowledge.";
     displayName: 'Heritage Record';
     icon: {
       type: 'blueprint';
@@ -148,14 +167,13 @@ export interface HeritageRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      cultivars: $ObjectMetadata.Link<HempCultivar, false>;
-      ritualArtifacts: $ObjectMetadata.Link<RitualArtifact, true>;
+      documentedCultivars: $ObjectMetadata.Link<HempCultivar, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -164,9 +182,9 @@ export interface HeritageRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ArchiveReference'
+       *   display name: 'CanonicalTargetId'
        */
-      archiveReference: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -176,9 +194,9 @@ export interface HeritageRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CulturalSignificance'
+       *   display name: 'CrossReferenceCount'
        */
-      culturalSignificance: $PropertyDef<'string', 'nullable', 'single'>;
+      crossReferenceCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -212,15 +230,33 @@ export interface HeritageRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IngestionTimestamp'
+       *   display name: 'IngestionDate'
        */
-      ingestionTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ingestionDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsVerified'
+       *   display name: 'IngestionStatus'
        */
-      isVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ingestionStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SourceArchive'
+       */
+      sourceArchive: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

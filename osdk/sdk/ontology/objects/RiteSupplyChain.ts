@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { FiberProvenance } from './FiberProvenance.js';
+import type { HempCultivar } from './HempCultivar.js';
 import type { RitualArtifact } from './RitualArtifact.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -18,25 +18,40 @@ import type {
 
 export namespace RiteSupplyChain {
   export type PropertyKeys =
+    | 'approvalGatePassed'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
+    | 'expectedFulfillmentDate'
     | 'governanceStatus'
-    | 'isCeremoniallyApproved'
-    | 'lastSupplyDate'
-    | 'ritualCalendarEvent'
-    | 'supplyPathwayName'
-    | 'supplyVolume'
+    | 'initiationDate'
+    | 'ontologyVerificationState'
+    | 'pathwayState'
+    | 'repositoryAnchorId'
+    | 'supplyVolumeGrams'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly fiberProvenances: $SingleLinkAccessor<FiberProvenance>;
-    readonly ritualArtifacts: $SingleLinkAccessor<RitualArtifact>;
+    readonly producedArtifacts: RitualArtifact.ObjectSet;
+    readonly sourceCultivars: $SingleLinkAccessor<HempCultivar>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'ApprovalGatePassed'
+     */
+    readonly approvalGatePassed: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -64,39 +79,45 @@ export namespace RiteSupplyChain {
     /**
      *   property status: active
      *
+     *   display name: 'ExpectedFulfillmentDate'
+     */
+    readonly expectedFulfillmentDate: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsCeremoniallyApproved'
+     *   display name: 'InitiationDate'
      */
-    readonly isCeremoniallyApproved: $PropType['boolean'] | undefined;
+    readonly initiationDate: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastSupplyDate'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastSupplyDate: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RitualCalendarEvent'
+     *   display name: 'PathwayState'
      */
-    readonly ritualCalendarEvent: $PropType['string'] | undefined;
+    readonly pathwayState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SupplyPathwayName'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly supplyPathwayName: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SupplyVolume'
+     *   display name: 'SupplyVolumeGrams'
      */
-    readonly supplyVolume: $PropType['integer'] | undefined;
+    readonly supplyVolumeGrams: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +160,7 @@ export interface RiteSupplyChain extends $ObjectTypeDefinition {
     strictProps: RiteSupplyChain.StrictProps;
     requiredProps: 'entityId';
     apiName: 'RiteSupplyChain';
-    description: 'A supply chain record for ritual hemp materials, connecting heritage records, ritual artifacts, and fiber provenance through ceremonial supply pathways.';
+    description: 'A supply pathway for ritual hemp materials, connecting cultivar through processing to artifact production under charter-clean governance.';
     displayName: 'Rite Supply Chain';
     icon: {
       type: 'blueprint';
@@ -148,19 +169,31 @@ export interface RiteSupplyChain extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      fiberProvenances: $ObjectMetadata.Link<FiberProvenance, false>;
-      ritualArtifacts: $ObjectMetadata.Link<RitualArtifact, false>;
+      producedArtifacts: $ObjectMetadata.Link<RitualArtifact, true>;
+      sourceCultivars: $ObjectMetadata.Link<HempCultivar, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'ApprovalGatePassed'
+       */
+      approvalGatePassed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -188,39 +221,45 @@ export interface RiteSupplyChain extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'ExpectedFulfillmentDate'
+       */
+      expectedFulfillmentDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsCeremoniallyApproved'
+       *   display name: 'InitiationDate'
        */
-      isCeremoniallyApproved: $PropertyDef<'boolean', 'nullable', 'single'>;
+      initiationDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastSupplyDate'
+       *   display name: 'OntologyVerificationState'
        */
-      lastSupplyDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RitualCalendarEvent'
+       *   display name: 'PathwayState'
        */
-      ritualCalendarEvent: $PropertyDef<'string', 'nullable', 'single'>;
+      pathwayState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SupplyPathwayName'
+       *   display name: 'RepositoryAnchorId'
        */
-      supplyPathwayName: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SupplyVolume'
+       *   display name: 'SupplyVolumeGrams'
        */
-      supplyVolume: $PropertyDef<'integer', 'nullable', 'single'>;
+      supplyVolumeGrams: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *

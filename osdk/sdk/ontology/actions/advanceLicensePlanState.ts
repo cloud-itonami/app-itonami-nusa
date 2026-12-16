@@ -11,17 +11,29 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace advanceLicensePlanState {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    charterComplianceStatus: {
-      displayName: 'CharterComplianceStatus';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
+    };
+    charterGatePassed: {
+      displayName: 'CharterGatePassed';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
     };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    cultivationAreaHectares: {
+      displayName: 'CultivationAreaHectares';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -41,11 +53,11 @@ export namespace advanceLicensePlanState {
       nullable: false;
       type: 'string';
     };
-    filingStatus: {
-      displayName: 'FilingStatus';
+    filingDate: {
+      displayName: 'FilingDate';
       multiplicity: false;
-      nullable: false;
-      type: 'string';
+      nullable: true;
+      type: 'timestamp';
     };
     governanceStatus: {
       displayName: 'GovernanceStatus';
@@ -53,29 +65,29 @@ export namespace advanceLicensePlanState {
       nullable: false;
       type: 'string';
     };
-    isCharterClean: {
-      displayName: 'IsCharterClean';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
-    licenseTier: {
-      displayName: 'LicenseTier';
+    planState: {
+      displayName: 'PlanState';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    planStartDate: {
-      displayName: 'PlanStartDate';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
-    stateMachineState: {
-      displayName: 'StateMachineState';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
+    };
+    thcCeilingPercent: {
+      displayName: 'ThcCeilingPercent';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -92,12 +104,16 @@ export namespace advanceLicensePlanState {
   };
 
   /**
-   * Transitions the cultivation license plan state machine to the next state, enforcing charter gates and signature requirements.
+   * Transitions a cultivation license plan to the next state in its state machine, enforcing charter gate checks and member-principal authorization.
    */
   export interface Params {
-    readonly charterComplianceStatus: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly charterGatePassed?: ActionParam.PrimitiveType<'boolean'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly cultivationAreaHectares: ActionParam.PrimitiveType<'double'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -105,17 +121,17 @@ export namespace advanceLicensePlanState {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly filingStatus: ActionParam.PrimitiveType<'string'>;
+    readonly filingDate?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isCharterClean?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly licenseTier: ActionParam.PrimitiveType<'string'>;
+    readonly planState: ActionParam.PrimitiveType<'string'>;
 
-    readonly planStartDate?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly stateMachineState?: ActionParam.PrimitiveType<'string'> | null;
+    readonly thcCeilingPercent: ActionParam.PrimitiveType<'double'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +141,7 @@ export namespace advanceLicensePlanState {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Transitions the cultivation license plan state machine to the next state, enforcing charter gates and signature requirements.
+     * Transitions a cultivation license plan to the next state in its state machine, enforcing charter gate checks and member-principal authorization.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: advanceLicensePlanState.Params,
@@ -140,30 +156,32 @@ export namespace advanceLicensePlanState {
 }
 
 /**
- * Transitions the cultivation license plan state machine to the next state, enforcing charter gates and signature requirements.
+ * Transitions a cultivation license plan to the next state in its state machine, enforcing charter gate checks and member-principal authorization.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} charterComplianceStatus
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"boolean">} [charterGatePassed]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"double">} cultivationAreaHectares
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"string">} filingStatus
+ * @param {ActionParam.PrimitiveType<"timestamp">} [filingDate]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isCharterClean]
- * @param {ActionParam.PrimitiveType<"string">} licenseTier
- * @param {ActionParam.PrimitiveType<"timestamp">} [planStartDate]
- * @param {ActionParam.PrimitiveType<"string">} [stateMachineState]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} planState
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"double">} thcCeilingPercent
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface advanceLicensePlanState extends ActionDefinition<advanceLicensePlanState.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'advanceLicensePlanState';
-    description: 'Transitions the cultivation license plan state machine to the next state, enforcing charter gates and signature requirements.';
+    description: 'Transitions a cultivation license plan to the next state in its state machine, enforcing charter gate checks and member-principal authorization.';
     displayName: 'Advance License Plan State';
     modifiedEntities: {
       CultivationLicensePlan: {

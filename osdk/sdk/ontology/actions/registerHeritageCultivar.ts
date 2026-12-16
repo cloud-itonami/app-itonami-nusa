@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace registerHeritageCultivar {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -21,12 +27,6 @@ export namespace registerHeritageCultivar {
       displayName: 'CultivarName';
       multiplicity: false;
       nullable: false;
-      type: 'string';
-    };
-    cultivationSuitability: {
-      displayName: 'CultivationSuitability';
-      multiplicity: false;
-      nullable: true;
       type: 'string';
     };
     egressPermitted: {
@@ -47,23 +47,29 @@ export namespace registerHeritageCultivar {
       nullable: false;
       type: 'string';
     };
+    fiberYieldTonsPerHectare: {
+      displayName: 'FiberYieldTonsPerHectare';
+      multiplicity: false;
+      nullable: true;
+      type: 'double';
+    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    heritageLineage: {
-      displayName: 'HeritageLineage';
+    heritageSignificance: {
+      displayName: 'HeritageSignificance';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    isHeritageStrain: {
-      displayName: 'IsHeritageStrain';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
     registrationDate: {
       displayName: 'RegistrationDate';
@@ -71,8 +77,14 @@ export namespace registerHeritageCultivar {
       nullable: true;
       type: 'timestamp';
     };
-    thcContentPercent: {
-      displayName: 'ThcContentPercent';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    thcCeilingPercent: {
+      displayName: 'ThcCeilingPercent';
       multiplicity: false;
       nullable: false;
       type: 'double';
@@ -92,14 +104,14 @@ export namespace registerHeritageCultivar {
   };
 
   /**
-   * Registers a new hemp cultivar with low-THC classification and heritage lineage metadata, gated by charter compliance checks.
+   * Registers a new hemp cultivar with heritage significance classification, THC ceiling, and fiber yield metadata.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly cultivarName: ActionParam.PrimitiveType<'string'>;
-
-    readonly cultivationSuitability?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -107,15 +119,19 @@ export namespace registerHeritageCultivar {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
+    readonly fiberYieldTonsPerHectare?: ActionParam.PrimitiveType<'double'> | null;
+
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly heritageLineage: ActionParam.PrimitiveType<'string'>;
+    readonly heritageSignificance: ActionParam.PrimitiveType<'string'>;
 
-    readonly isHeritageStrain?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly registrationDate?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly thcContentPercent: ActionParam.PrimitiveType<'double'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly thcCeilingPercent: ActionParam.PrimitiveType<'double'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +141,7 @@ export namespace registerHeritageCultivar {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Registers a new hemp cultivar with low-THC classification and heritage lineage metadata, gated by charter compliance checks.
+     * Registers a new hemp cultivar with heritage significance classification, THC ceiling, and fiber yield metadata.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerHeritageCultivar.Params,
@@ -140,30 +156,32 @@ export namespace registerHeritageCultivar {
 }
 
 /**
- * Registers a new hemp cultivar with low-THC classification and heritage lineage metadata, gated by charter compliance checks.
+ * Registers a new hemp cultivar with heritage significance classification, THC ceiling, and fiber yield metadata.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"string">} cultivarName
- * @param {ActionParam.PrimitiveType<"string">} [cultivationSuitability]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
+ * @param {ActionParam.PrimitiveType<"double">} [fiberYieldTonsPerHectare]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} heritageLineage
- * @param {ActionParam.PrimitiveType<"boolean">} [isHeritageStrain]
+ * @param {ActionParam.PrimitiveType<"string">} heritageSignificance
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"timestamp">} [registrationDate]
- * @param {ActionParam.PrimitiveType<"double">} thcContentPercent
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"double">} thcCeilingPercent
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface registerHeritageCultivar extends ActionDefinition<registerHeritageCultivar.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerHeritageCultivar';
-    description: 'Registers a new hemp cultivar with low-THC classification and heritage lineage metadata, gated by charter compliance checks.';
+    description: 'Registers a new hemp cultivar with heritage significance classification, THC ceiling, and fiber yield metadata.';
     displayName: 'Register Heritage Cultivar';
     modifiedEntities: {
       HempCultivar: {
