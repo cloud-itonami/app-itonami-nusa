@@ -2,7 +2,7 @@
   "actionTypes": {
     "advance-license-plan-state": {
       "apiName": "advance-license-plan-state",
-      "description": "Transitions the cultivation license plan state machine to the next state, enforcing charter gates and signature requirements.",
+      "description": "Transitions a cultivation license plan to the next state in its state machine, enforcing charter gate checks and member-principal authorization.",
       "displayName": "Advance License Plan State",
       "operations": [
         {
@@ -11,13 +11,22 @@
         }
       ],
       "parameters": {
-        "charterComplianceStatus": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "CharterComplianceStatus",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "charterGatePassed": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "CharterGatePassed",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -26,6 +35,15 @@
           },
           "description": "",
           "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "cultivationAreaHectares": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "CultivationAreaHectares",
           "required": true,
           "typeClasses": []
         },
@@ -74,13 +92,13 @@
             }
           }
         },
-        "filingStatus": {
+        "filingDate": {
           "dataType": {
-            "type": "string"
+            "type": "timestamp"
           },
           "description": "",
-          "displayName": "FilingStatus",
-          "required": true,
+          "displayName": "FilingDate",
+          "required": false,
           "typeClasses": []
         },
         "governanceStatus": {
@@ -118,40 +136,40 @@
             }
           }
         },
-        "isCharterClean": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsCharterClean",
-          "required": false,
-          "typeClasses": []
-        },
-        "licenseTier": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "LicenseTier",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "planState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PlanState",
           "required": true,
           "typeClasses": []
         },
-        "planStartDate": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "PlanStartDate",
-          "required": false,
-          "typeClasses": []
-        },
-        "stateMachineState": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "StateMachineState",
+          "displayName": "RepositoryAnchorId",
           "required": false,
+          "typeClasses": []
+        },
+        "thcCeilingPercent": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "ThcCeilingPercent",
+          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -178,7 +196,7 @@
     },
     "approve-rite-supply-pathway": {
       "apiName": "approve-rite-supply-pathway",
-      "description": "Approves a ceremonial supply pathway for use, validating charter compliance and linking to approved ritual artifacts and fiber provenances.",
+      "description": "Approves a rite supply pathway after verifying charter-clean compliance, egress posture, and cultivation license plan alignment.",
       "displayName": "Approve Rite Supply Pathway",
       "operations": [
         {
@@ -187,6 +205,24 @@
         }
       ],
       "parameters": {
+        "approvalGatePassed": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "ApprovalGatePassed",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -241,6 +277,15 @@
             }
           }
         },
+        "expectedFulfillmentDate": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ExpectedFulfillmentDate",
+          "required": false,
+          "typeClasses": []
+        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -276,48 +321,48 @@
             }
           }
         },
-        "isCeremoniallyApproved": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsCeremoniallyApproved",
-          "required": false,
-          "typeClasses": []
-        },
-        "lastSupplyDate": {
+        "initiationDate": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "LastSupplyDate",
+          "displayName": "InitiationDate",
           "required": false,
           "typeClasses": []
         },
-        "ritualCalendarEvent": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RitualCalendarEvent",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
-        "supplyPathwayName": {
+        "pathwayState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SupplyPathwayName",
+          "displayName": "PathwayState",
           "required": true,
           "typeClasses": []
         },
-        "supplyVolume": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "SupplyVolume",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "supplyVolumeGrams": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "SupplyVolumeGrams",
           "required": true,
           "typeClasses": []
         },
@@ -345,7 +390,7 @@
     },
     "catalog-ritual-artifact": {
       "apiName": "catalog-ritual-artifact",
-      "description": "Creates a new ritual artifact catalog entry with provenance, ceremonial context, and heritage record linkage.",
+      "description": "Registers a new ritual artifact into the ontology with material source, heritage linkage, and preservation classification.",
       "displayName": "Catalog Ritual Artifact",
       "operations": [
         {
@@ -354,22 +399,31 @@
         }
       ],
       "parameters": {
-        "artifactName": {
+        "artifactType": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ArtifactName",
+          "displayName": "ArtifactType",
           "required": true,
           "typeClasses": []
         },
-        "ceremonialContext": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "CeremonialContext",
+          "displayName": "CanonicalTargetId",
           "required": false,
+          "typeClasses": []
+        },
+        "catalogDate": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CatalogDate",
+          "required": true,
           "typeClasses": []
         },
         "createdAt": {
@@ -379,15 +433,6 @@
           "description": "",
           "displayName": "CreatedAt",
           "required": true,
-          "typeClasses": []
-        },
-        "creationDate": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreationDate",
-          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -470,22 +515,40 @@
             }
           }
         },
-        "isCeremoniallyActive": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsCeremoniallyActive",
-          "required": false,
-          "typeClasses": []
-        },
-        "materialProvenance": {
+        "materialSource": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "MaterialProvenance",
-          "required": true,
+          "displayName": "MaterialSource",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "preservationStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PreservationStatus",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "ritualFunction": {
@@ -521,7 +584,7 @@
     },
     "ingest-heritage-record": {
       "apiName": "ingest-heritage-record",
-      "description": "Ingests a new heritage record from archival sources, triggering verification workflow and linking to associated cultivars.",
+      "description": "Ingests a new heritage record from an external archive source, validating historical period classification and cross-reference integrity.",
       "displayName": "Ingest Heritage Record",
       "operations": [
         {
@@ -530,13 +593,13 @@
         }
       ],
       "parameters": {
-        "archiveReference": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ArchiveReference",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -548,13 +611,13 @@
           "required": true,
           "typeClasses": []
         },
-        "culturalSignificance": {
+        "crossReferenceCount": {
           "dataType": {
-            "type": "string"
+            "type": "integer"
           },
           "description": "",
-          "displayName": "CulturalSignificance",
-          "required": true,
+          "displayName": "CrossReferenceCount",
+          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -646,22 +709,49 @@
           "required": true,
           "typeClasses": []
         },
-        "ingestionTimestamp": {
+        "ingestionDate": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "IngestionTimestamp",
+          "displayName": "IngestionDate",
+          "required": true,
+          "typeClasses": []
+        },
+        "ingestionStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "IngestionStatus",
           "required": false,
           "typeClasses": []
         },
-        "isVerified": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "IsVerified",
+          "displayName": "OntologyVerificationState",
           "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "sourceArchive": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SourceArchive",
+          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -688,7 +778,7 @@
     },
     "register-heritage-cultivar": {
       "apiName": "register-heritage-cultivar",
-      "description": "Registers a new hemp cultivar with low-THC classification and heritage lineage metadata, gated by charter compliance checks.",
+      "description": "Registers a new hemp cultivar with heritage significance classification, THC ceiling, and fiber yield metadata.",
       "displayName": "Register Heritage Cultivar",
       "operations": [
         {
@@ -697,6 +787,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -713,15 +812,6 @@
           "description": "",
           "displayName": "CultivarName",
           "required": true,
-          "typeClasses": []
-        },
-        "cultivationSuitability": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "CultivationSuitability",
-          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -769,6 +859,15 @@
             }
           }
         },
+        "fiberYieldTonsPerHectare": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "FiberYieldTonsPerHectare",
+          "required": false,
+          "typeClasses": []
+        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -804,21 +903,21 @@
             }
           }
         },
-        "heritageLineage": {
+        "heritageSignificance": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "HeritageLineage",
+          "displayName": "HeritageSignificance",
           "required": true,
           "typeClasses": []
         },
-        "isHeritageStrain": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "IsHeritageStrain",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -831,12 +930,21 @@
           "required": false,
           "typeClasses": []
         },
-        "thcContentPercent": {
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "thcCeilingPercent": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "ThcContentPercent",
+          "displayName": "ThcCeilingPercent",
           "required": true,
           "typeClasses": []
         },
@@ -864,7 +972,7 @@
     },
     "verify-fiber-provenance-chain": {
       "apiName": "verify-fiber-provenance-chain",
-      "description": "Initiates verification of the full fiber provenance chain, updating integrity score and chain verification status.",
+      "description": "Executes cryptographic verification of the full fiber provenance chain, updating the verification digest and chain status.",
       "displayName": "Verify Fiber Provenance Chain",
       "operations": [
         {
@@ -873,21 +981,30 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "chainVerified": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "ChainVerified",
+          "required": true,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "cultivationSource": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "CultivationSource",
           "required": true,
           "typeClasses": []
         },
@@ -936,15 +1053,6 @@
             }
           }
         },
-        "fiberGrade": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "FiberGrade",
-          "required": true,
-          "typeClasses": []
-        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -980,39 +1088,48 @@
             }
           }
         },
-        "isChainVerified": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsChainVerified",
-          "required": false,
-          "typeClasses": []
-        },
-        "processingSteps": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ProcessingSteps",
-          "required": true,
-          "typeClasses": []
-        },
-        "provenanceTimestamp": {
+        "lastVerifiedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "ProvenanceTimestamp",
+          "displayName": "LastVerifiedAt",
           "required": false,
           "typeClasses": []
         },
-        "supplyChainIntegrityScore": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "SupplyChainIntegrityScore",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "originPrefecture": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OriginPrefecture",
+          "required": true,
+          "typeClasses": []
+        },
+        "processingStage": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ProcessingStage",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -1033,6 +1150,15 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
+        },
+        "verificationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "VerificationDigest",
+          "required": false,
+          "typeClasses": []
         }
       },
       "rid": "ri.action.verify-fiber-provenance-chain",
@@ -1041,117 +1167,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-nusa under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "CultivationLicensePlan": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1161,11 +1279,28 @@
       "linkTypes": [
         {
           "apiName": "cultivars",
-          "cardinality": "ONE",
+          "cardinality": "MANY",
           "displayName": "cultivars",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.HempCultivar.cultivar-license-plan-link.CultivationLicensePlan",
+          "linkTypeRid": "ri.CultivationLicensePlan.cultivates-cultivar.HempCultivar",
           "objectTypeApiName": "HempCultivar",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.nusa-ritual-hemp-heritage-to-repository-anchor.CultivationLicensePlan",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.nusa-ritual-hemp-heritage-to-canonical-parent.CultivationLicensePlan",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1173,7 +1308,7 @@
         "aliases": [],
         "apiName": "CultivationLicensePlan",
         "datasources": [],
-        "description": "A state-machine-gated plan for low-THC cultivation revival, tracking license tier, charter compliance, and member-principal filing status.",
+        "description": "A member-principal-gated low-THC cultivation-revival plan filed under the 2023 reform, tracked through a state machine from draft to approved.",
         "displayName": "Cultivation License Plan",
         "icon": {
           "color": "#2D72D2",
@@ -1183,12 +1318,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "charterComplianceStatus": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CharterComplianceStatus",
-            "rid": "ri.CultivationLicensePlan.charterComplianceStatus",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CultivationLicensePlan.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "charterGatePassed": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "CharterGatePassed",
+            "rid": "ri.CultivationLicensePlan.charterGatePassed",
             "status": {
               "type": "active"
             },
@@ -1201,6 +1348,18 @@
             },
             "displayName": "CreatedAt",
             "rid": "ri.CultivationLicensePlan.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "cultivationAreaHectares": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "CultivationAreaHectares",
+            "rid": "ri.CultivationLicensePlan.cultivationAreaHectares",
             "status": {
               "type": "active"
             },
@@ -1243,12 +1402,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "filingStatus": {
+          "filingDate": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "FilingStatus",
-            "rid": "ri.CultivationLicensePlan.filingStatus",
+            "displayName": "FilingDate",
+            "rid": "ri.CultivationLicensePlan.filingDate",
             "status": {
               "type": "active"
             },
@@ -1267,48 +1426,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isCharterClean": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsCharterClean",
-            "rid": "ri.CultivationLicensePlan.isCharterClean",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "licenseTier": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "LicenseTier",
-            "rid": "ri.CultivationLicensePlan.licenseTier",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CultivationLicensePlan.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "planStartDate": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "PlanStartDate",
-            "rid": "ri.CultivationLicensePlan.planStartDate",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "stateMachineState": {
+          "planState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "StateMachineState",
-            "rid": "ri.CultivationLicensePlan.stateMachineState",
+            "displayName": "PlanState",
+            "rid": "ri.CultivationLicensePlan.planState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CultivationLicensePlan.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "thcCeilingPercent": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "ThcCeilingPercent",
+            "rid": "ri.CultivationLicensePlan.thcCeilingPercent",
             "status": {
               "type": "active"
             },
@@ -1349,7 +1508,7 @@
     "FiberProvenance": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1358,11 +1517,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "riteSupplyChains",
-          "cardinality": "MANY",
-          "displayName": "riteSupplyChains",
-          "linkTypeRid": "ri.FiberProvenance.fiber-provenance-rite-supply-link.RiteSupplyChain",
-          "objectTypeApiName": "RiteSupplyChain",
+          "apiName": "artifacts",
+          "cardinality": "ONE",
+          "displayName": "artifacts",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.RitualArtifact.traces-fiber-provenance.FiberProvenance",
+          "objectTypeApiName": "RitualArtifact",
           "status": "ACTIVE"
         }
       ],
@@ -1370,8 +1530,8 @@
         "aliases": [],
         "apiName": "FiberProvenance",
         "datasources": [],
-        "description": "A provenance chain record for industrial hemp fiber, tracking cultivation source, processing steps, and supply chain integrity.",
-        "displayName": "Fiber Provenance",
+        "description": "A verifiable provenance chain for industrial hemp fiber, tracking origin through processing to final artifact.",
+        "displayName": "Fiber Provenance Chain",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1380,24 +1540,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "createdAt": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "CreatedAt",
-            "rid": "ri.FiberProvenance.createdAt",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.FiberProvenance.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "cultivationSource": {
+          "chainVerified": {
             "dataType": {
-              "type": "string"
+              "type": "boolean"
             },
-            "displayName": "CultivationSource",
-            "rid": "ri.FiberProvenance.cultivationSource",
+            "displayName": "ChainVerified",
+            "rid": "ri.FiberProvenance.chainVerified",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.FiberProvenance.createdAt",
             "status": {
               "type": "active"
             },
@@ -1440,18 +1612,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "fiberGrade": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "FiberGrade",
-            "rid": "ri.FiberProvenance.fiberGrade",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1464,48 +1624,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isChainVerified": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsChainVerified",
-            "rid": "ri.FiberProvenance.isChainVerified",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "processingSteps": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ProcessingSteps",
-            "rid": "ri.FiberProvenance.processingSteps",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "provenanceTimestamp": {
+          "lastVerifiedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "ProvenanceTimestamp",
-            "rid": "ri.FiberProvenance.provenanceTimestamp",
+            "displayName": "LastVerifiedAt",
+            "rid": "ri.FiberProvenance.lastVerifiedAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "supplyChainIntegrityScore": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "SupplyChainIntegrityScore",
-            "rid": "ri.FiberProvenance.supplyChainIntegrityScore",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.FiberProvenance.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "originPrefecture": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OriginPrefecture",
+            "rid": "ri.FiberProvenance.originPrefecture",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "processingStage": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ProcessingStage",
+            "rid": "ri.FiberProvenance.processingStage",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.FiberProvenance.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1535,6 +1707,18 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
+          },
+          "verificationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "VerificationDigest",
+            "rid": "ri.FiberProvenance.verificationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
           }
         },
         "rid": "ri.FiberProvenance",
@@ -1546,7 +1730,7 @@
     "HempCultivar": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1555,19 +1739,29 @@
       },
       "linkTypes": [
         {
+          "apiName": "licensePlans",
+          "cardinality": "ONE",
+          "displayName": "licensePlans",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.CultivationLicensePlan.cultivates-cultivar.HempCultivar",
+          "objectTypeApiName": "CultivationLicensePlan",
+          "status": "ACTIVE"
+        },
+        {
           "apiName": "heritageRecords",
-          "cardinality": "MANY",
+          "cardinality": "ONE",
           "displayName": "heritageRecords",
-          "linkTypeRid": "ri.HempCultivar.cultivar-heritage-link.HeritageRecord",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.HeritageRecord.documents-heritage.HempCultivar",
           "objectTypeApiName": "HeritageRecord",
           "status": "ACTIVE"
         },
         {
-          "apiName": "licensePlans",
+          "apiName": "supplyPathways",
           "cardinality": "MANY",
-          "displayName": "licensePlans",
-          "linkTypeRid": "ri.HempCultivar.cultivar-license-plan-link.CultivationLicensePlan",
-          "objectTypeApiName": "CultivationLicensePlan",
+          "displayName": "supplyPathways",
+          "linkTypeRid": "ri.HempCultivar.feeds-rite-supply.RiteSupplyChain",
+          "objectTypeApiName": "RiteSupplyChain",
           "status": "ACTIVE"
         }
       ],
@@ -1575,7 +1769,7 @@
         "aliases": [],
         "apiName": "HempCultivar",
         "datasources": [],
-        "description": "A registered hemp cultivar with low-THC classification, heritage lineage, and cultivation suitability metadata.",
+        "description": "A registered hemp cultivar with heritage significance, low-THC classification, and cultivation suitability metadata.",
         "displayName": "Hemp Cultivar",
         "icon": {
           "color": "#2D72D2",
@@ -1585,6 +1779,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.HempCultivar.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1603,18 +1809,6 @@
             },
             "displayName": "CultivarName",
             "rid": "ri.HempCultivar.cultivarName",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "cultivationSuitability": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "CultivationSuitability",
-            "rid": "ri.HempCultivar.cultivationSuitability",
             "status": {
               "type": "active"
             },
@@ -1657,6 +1851,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "fiberYieldTonsPerHectare": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "FiberYieldTonsPerHectare",
+            "rid": "ri.HempCultivar.fiberYieldTonsPerHectare",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1669,24 +1875,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "heritageLineage": {
+          "heritageSignificance": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "HeritageLineage",
-            "rid": "ri.HempCultivar.heritageLineage",
+            "displayName": "HeritageSignificance",
+            "rid": "ri.HempCultivar.heritageSignificance",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isHeritageStrain": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsHeritageStrain",
-            "rid": "ri.HempCultivar.isHeritageStrain",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.HempCultivar.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1705,12 +1911,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "thcContentPercent": {
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.HempCultivar.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "thcCeilingPercent": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "ThcContentPercent",
-            "rid": "ri.HempCultivar.thcContentPercent",
+            "displayName": "ThcCeilingPercent",
+            "rid": "ri.HempCultivar.thcCeilingPercent",
             "status": {
               "type": "active"
             },
@@ -1751,7 +1969,7 @@
     "HeritageRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1760,20 +1978,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "cultivars",
-          "cardinality": "ONE",
-          "displayName": "cultivars",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.HempCultivar.cultivar-heritage-link.HeritageRecord",
-          "objectTypeApiName": "HempCultivar",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "ritualArtifacts",
+          "apiName": "documentedCultivars",
           "cardinality": "MANY",
-          "displayName": "ritualArtifacts",
-          "linkTypeRid": "ri.HeritageRecord.heritage-ritual-artifact-link.RitualArtifact",
-          "objectTypeApiName": "RitualArtifact",
+          "displayName": "documentedCultivars",
+          "linkTypeRid": "ri.HeritageRecord.documents-heritage.HempCultivar",
+          "objectTypeApiName": "HempCultivar",
           "status": "ACTIVE"
         }
       ],
@@ -1781,7 +1990,7 @@
         "aliases": [],
         "apiName": "HeritageRecord",
         "datasources": [],
-        "description": "A datafied record of Japan's ritual and industrial hemp heritage, including historical usage, cultural significance, and archival references.",
+        "description": "An ingested record of Japan's ritual and industrial hemp heritage, bridging historical documentation with current cultivation knowledge.",
         "displayName": "Heritage Record",
         "icon": {
           "color": "#2D72D2",
@@ -1791,12 +2000,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "archiveReference": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ArchiveReference",
-            "rid": "ri.HeritageRecord.archiveReference",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.HeritageRecord.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1815,12 +2024,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "culturalSignificance": {
+          "crossReferenceCount": {
             "dataType": {
-              "type": "string"
+              "type": "integer"
             },
-            "displayName": "CulturalSignificance",
-            "rid": "ri.HeritageRecord.culturalSignificance",
+            "displayName": "CrossReferenceCount",
+            "rid": "ri.HeritageRecord.crossReferenceCount",
             "status": {
               "type": "active"
             },
@@ -1887,24 +2096,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "ingestionTimestamp": {
+          "ingestionDate": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "IngestionTimestamp",
-            "rid": "ri.HeritageRecord.ingestionTimestamp",
+            "displayName": "IngestionDate",
+            "rid": "ri.HeritageRecord.ingestionDate",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isVerified": {
+          "ingestionStatus": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsVerified",
-            "rid": "ri.HeritageRecord.isVerified",
+            "displayName": "IngestionStatus",
+            "rid": "ri.HeritageRecord.ingestionStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.HeritageRecord.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.HeritageRecord.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sourceArchive": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SourceArchive",
+            "rid": "ri.HeritageRecord.sourceArchive",
             "status": {
               "type": "active"
             },
@@ -1945,7 +2190,7 @@
     "RiteSupplyChain": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1954,20 +2199,19 @@
       },
       "linkTypes": [
         {
-          "apiName": "fiberProvenances",
+          "apiName": "sourceCultivars",
           "cardinality": "ONE",
-          "displayName": "fiberProvenances",
+          "displayName": "sourceCultivars",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.FiberProvenance.fiber-provenance-rite-supply-link.RiteSupplyChain",
-          "objectTypeApiName": "FiberProvenance",
+          "linkTypeRid": "ri.HempCultivar.feeds-rite-supply.RiteSupplyChain",
+          "objectTypeApiName": "HempCultivar",
           "status": "ACTIVE"
         },
         {
-          "apiName": "ritualArtifacts",
-          "cardinality": "ONE",
-          "displayName": "ritualArtifacts",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.RitualArtifact.ritual-artifact-rite-supply-link.RiteSupplyChain",
+          "apiName": "producedArtifacts",
+          "cardinality": "MANY",
+          "displayName": "producedArtifacts",
+          "linkTypeRid": "ri.RiteSupplyChain.fulfills-rite-supply.RitualArtifact",
           "objectTypeApiName": "RitualArtifact",
           "status": "ACTIVE"
         }
@@ -1976,7 +2220,7 @@
         "aliases": [],
         "apiName": "RiteSupplyChain",
         "datasources": [],
-        "description": "A supply chain record for ritual hemp materials, connecting heritage records, ritual artifacts, and fiber provenance through ceremonial supply pathways.",
+        "description": "A supply pathway for ritual hemp materials, connecting cultivar through processing to artifact production under charter-clean governance.",
         "displayName": "Rite Supply Chain",
         "icon": {
           "color": "#2D72D2",
@@ -1986,6 +2230,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "approvalGatePassed": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "ApprovalGatePassed",
+            "rid": "ri.RiteSupplyChain.approvalGatePassed",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.RiteSupplyChain.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -2034,6 +2302,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "expectedFulfillmentDate": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ExpectedFulfillmentDate",
+            "rid": "ri.RiteSupplyChain.expectedFulfillmentDate",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -2046,60 +2326,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isCeremoniallyApproved": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsCeremoniallyApproved",
-            "rid": "ri.RiteSupplyChain.isCeremoniallyApproved",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "lastSupplyDate": {
+          "initiationDate": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "LastSupplyDate",
-            "rid": "ri.RiteSupplyChain.lastSupplyDate",
+            "displayName": "InitiationDate",
+            "rid": "ri.RiteSupplyChain.initiationDate",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "ritualCalendarEvent": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RitualCalendarEvent",
-            "rid": "ri.RiteSupplyChain.ritualCalendarEvent",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.RiteSupplyChain.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "supplyPathwayName": {
+          "pathwayState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SupplyPathwayName",
-            "rid": "ri.RiteSupplyChain.supplyPathwayName",
+            "displayName": "PathwayState",
+            "rid": "ri.RiteSupplyChain.pathwayState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "supplyVolume": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "SupplyVolume",
-            "rid": "ri.RiteSupplyChain.supplyVolume",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.RiteSupplyChain.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "supplyVolumeGrams": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "SupplyVolumeGrams",
+            "rid": "ri.RiteSupplyChain.supplyVolumeGrams",
             "status": {
               "type": "active"
             },
@@ -2140,7 +2420,7 @@
     "RitualArtifact": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -2149,19 +2429,19 @@
       },
       "linkTypes": [
         {
-          "apiName": "heritageRecords",
-          "cardinality": "ONE",
-          "displayName": "heritageRecords",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.HeritageRecord.heritage-ritual-artifact-link.RitualArtifact",
-          "objectTypeApiName": "HeritageRecord",
+          "apiName": "provenanceChains",
+          "cardinality": "MANY",
+          "displayName": "provenanceChains",
+          "linkTypeRid": "ri.RitualArtifact.traces-fiber-provenance.FiberProvenance",
+          "objectTypeApiName": "FiberProvenance",
           "status": "ACTIVE"
         },
         {
-          "apiName": "riteSupplyChains",
-          "cardinality": "MANY",
-          "displayName": "riteSupplyChains",
-          "linkTypeRid": "ri.RitualArtifact.ritual-artifact-rite-supply-link.RiteSupplyChain",
+          "apiName": "supplyPathways",
+          "cardinality": "ONE",
+          "displayName": "supplyPathways",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.RiteSupplyChain.fulfills-rite-supply.RitualArtifact",
           "objectTypeApiName": "RiteSupplyChain",
           "status": "ACTIVE"
         }
@@ -2170,7 +2450,7 @@
         "aliases": [],
         "apiName": "RitualArtifact",
         "datasources": [],
-        "description": "A hemp-derived ritual artifact such as the ōnusa purification wand, with provenance, ritual function, and ceremonial context metadata.",
+        "description": "A cataloged ritual artifact made from hemp fiber, such as a nusa purification wand or ceremonial rope, with provenance and heritage linkage.",
         "displayName": "Ritual Artifact",
         "icon": {
           "color": "#2D72D2",
@@ -2180,24 +2460,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "artifactName": {
+          "artifactType": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ArtifactName",
-            "rid": "ri.RitualArtifact.artifactName",
+            "displayName": "ArtifactType",
+            "rid": "ri.RitualArtifact.artifactType",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "ceremonialContext": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CeremonialContext",
-            "rid": "ri.RitualArtifact.ceremonialContext",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.RitualArtifact.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "catalogDate": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CatalogDate",
+            "rid": "ri.RitualArtifact.catalogDate",
             "status": {
               "type": "active"
             },
@@ -2210,18 +2502,6 @@
             },
             "displayName": "CreatedAt",
             "rid": "ri.RitualArtifact.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "creationDate": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "CreationDate",
-            "rid": "ri.RitualArtifact.creationDate",
             "status": {
               "type": "active"
             },
@@ -2276,24 +2556,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isCeremoniallyActive": {
+          "materialSource": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsCeremoniallyActive",
-            "rid": "ri.RitualArtifact.isCeremoniallyActive",
+            "displayName": "MaterialSource",
+            "rid": "ri.RitualArtifact.materialSource",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "materialProvenance": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "MaterialProvenance",
-            "rid": "ri.RitualArtifact.materialProvenance",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.RitualArtifact.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "preservationStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PreservationStatus",
+            "rid": "ri.RitualArtifact.preservationStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.RitualArtifact.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2342,54 +2646,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "nusaRitualHempHeritageGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "nusaRitualHempHeritageGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.nusa-ritual-hemp-heritage-to-repository-anchor.CultivationLicensePlan",
+          "objectTypeApiName": "CultivationLicensePlan",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "nusaRitualHempHeritageDomainItems",
+          "cardinality": "MANY",
+          "displayName": "nusaRitualHempHeritageDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.nusa-ritual-hemp-heritage-to-canonical-parent.CultivationLicensePlan",
+          "objectTypeApiName": "CultivationLicensePlan",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiNusa",
-    "description": "Ontology for ritual and industrial hemp heritage datafied by the nusa Tier-B actor, covering cultivar provenance, heritage records, ritual artifacts, cultivation license plans, fiber provenance, and r",
+    "description": "Governed ontology for Japan's ritual and industrial hemp heritage, low-THC cultivation-revival supply planning, and charter-clean artifact provenance tracking.",
     "displayName": "Nusa Ritual Hemp Heritage Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-nusa-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

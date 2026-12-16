@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { HeritageRecord } from './HeritageRecord.js';
+import type { FiberProvenance } from './FiberProvenance.js';
 import type { RiteSupplyChain } from './RiteSupplyChain.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -18,50 +18,52 @@ import type {
 
 export namespace RitualArtifact {
   export type PropertyKeys =
-    | 'artifactName'
-    | 'ceremonialContext'
+    | 'artifactType'
+    | 'canonicalTargetId'
+    | 'catalogDate'
     | 'createdAt'
-    | 'creationDate'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isCeremoniallyActive'
-    | 'materialProvenance'
+    | 'materialSource'
+    | 'ontologyVerificationState'
+    | 'preservationStatus'
+    | 'repositoryAnchorId'
     | 'ritualFunction'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly heritageRecords: $SingleLinkAccessor<HeritageRecord>;
-    readonly riteSupplyChains: RiteSupplyChain.ObjectSet;
+    readonly provenanceChains: FiberProvenance.ObjectSet;
+    readonly supplyPathways: $SingleLinkAccessor<RiteSupplyChain>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ArtifactName'
+     *   display name: 'ArtifactType'
      */
-    readonly artifactName: $PropType['string'] | undefined;
+    readonly artifactType: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CeremonialContext'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly ceremonialContext: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CatalogDate'
+     */
+    readonly catalogDate: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'CreationDate'
-     */
-    readonly creationDate: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -89,15 +91,27 @@ export namespace RitualArtifact {
     /**
      *   property status: active
      *
-     *   display name: 'IsCeremoniallyActive'
+     *   display name: 'MaterialSource'
      */
-    readonly isCeremoniallyActive: $PropType['boolean'] | undefined;
+    readonly materialSource: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MaterialProvenance'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly materialProvenance: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PreservationStatus'
+     */
+    readonly preservationStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -146,7 +160,7 @@ export interface RitualArtifact extends $ObjectTypeDefinition {
     strictProps: RitualArtifact.StrictProps;
     requiredProps: 'entityId';
     apiName: 'RitualArtifact';
-    description: 'A hemp-derived ritual artifact such as the ōnusa purification wand, with provenance, ritual function, and ceremonial context metadata.';
+    description: 'A cataloged ritual artifact made from hemp fiber, such as a nusa purification wand or ceremonial rope, with provenance and heritage linkage.';
     displayName: 'Ritual Artifact';
     icon: {
       type: 'blueprint';
@@ -155,14 +169,14 @@ export interface RitualArtifact extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      heritageRecords: $ObjectMetadata.Link<HeritageRecord, false>;
-      riteSupplyChains: $ObjectMetadata.Link<RiteSupplyChain, true>;
+      provenanceChains: $ObjectMetadata.Link<FiberProvenance, true>;
+      supplyPathways: $ObjectMetadata.Link<RiteSupplyChain, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -171,27 +185,27 @@ export interface RitualArtifact extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ArtifactName'
+       *   display name: 'ArtifactType'
        */
-      artifactName: $PropertyDef<'string', 'nullable', 'single'>;
+      artifactType: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CeremonialContext'
+       *   display name: 'CanonicalTargetId'
        */
-      ceremonialContext: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CatalogDate'
+       */
+      catalogDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CreationDate'
-       */
-      creationDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -219,15 +233,27 @@ export interface RitualArtifact extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsCeremoniallyActive'
+       *   display name: 'MaterialSource'
        */
-      isCeremoniallyActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      materialSource: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MaterialProvenance'
+       *   display name: 'OntologyVerificationState'
        */
-      materialProvenance: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PreservationStatus'
+       */
+      preservationStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

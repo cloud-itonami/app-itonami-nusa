@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,75 +34,172 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-nusa under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
+
+export const objCultivationLicensePlan = defineObject({
+  apiName: "CultivationLicensePlan",
+  displayName: "Cultivation License Plan",
+  pluralDisplayName: "Cultivation License Plans",
+  description: "A member-principal-gated low-THC cultivation-revival plan filed under the 2023 reform, tracked through a state machine from draft to approved.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    planState: str(),
+    thcCeilingPercent: dbl(),
+    cultivationAreaHectares: dbl(),
+    filingDate: ts(),
+    charterGatePassed: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objFiberProvenance = defineObject({
+  apiName: "FiberProvenance",
+  displayName: "Fiber Provenance Chain",
+  pluralDisplayName: "Fiber Provenance Chains",
+  description: "A verifiable provenance chain for industrial hemp fiber, tracking origin through processing to final artifact.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    originPrefecture: str(),
+    processingStage: str(),
+    chainVerified: bool(),
+    verificationDigest: str(),
+    lastVerifiedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
 
 export const objHempCultivar = defineObject({
   apiName: "HempCultivar",
   displayName: "Hemp Cultivar",
   pluralDisplayName: "Hemp Cultivars",
-  description: "A registered hemp cultivar with low-THC classification, heritage lineage, and cultivation suitability metadata.",
+  description: "A registered hemp cultivar with heritage significance, low-THC classification, and cultivation suitability metadata.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     cultivarName: str(),
-    thcContentPercent: dbl(),
-    heritageLineage: str(),
-    cultivationSuitability: str(),
+    heritageSignificance: str(),
+    thcCeilingPercent: dbl(),
+    fiberYieldTonsPerHectare: dbl(),
     registrationDate: ts(),
-    isHeritageStrain: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -109,21 +209,24 @@ export const objHeritageRecord = defineObject({
   apiName: "HeritageRecord",
   displayName: "Heritage Record",
   pluralDisplayName: "Heritage Records",
-  description: "A datafied record of Japan's ritual and industrial hemp heritage, including historical usage, cultural significance, and archival references.",
+  description: "An ingested record of Japan's ritual and industrial hemp heritage, bridging historical documentation with current cultivation knowledge.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
+    sourceArchive: str(),
     historicalPeriod: str(),
-    culturalSignificance: str(),
-    archiveReference: str(),
-    ingestionTimestamp: ts(),
-    isVerified: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    ingestionDate: ts(),
+    ingestionStatus: str(),
+    crossReferenceCount: int(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -133,72 +236,24 @@ export const objRitualArtifact = defineObject({
   apiName: "RitualArtifact",
   displayName: "Ritual Artifact",
   pluralDisplayName: "Ritual Artifacts",
-  description: "A hemp-derived ritual artifact such as the ōnusa purification wand, with provenance, ritual function, and ceremonial context metadata.",
+  description: "A cataloged ritual artifact made from hemp fiber, such as a nusa purification wand or ceremonial rope, with provenance and heritage linkage.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    artifactName: str(),
+    artifactType: str(),
     ritualFunction: str(),
-    materialProvenance: str(),
-    ceremonialContext: str(),
-    creationDate: ts(),
-    isCeremoniallyActive: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objCultivationLicensePlan = defineObject({
-  apiName: "CultivationLicensePlan",
-  displayName: "Cultivation License Plan",
-  pluralDisplayName: "Cultivation License Plans",
-  description: "A state-machine-gated plan for low-THC cultivation revival, tracking license tier, charter compliance, and member-principal filing status.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    licenseTier: str(),
-    charterComplianceStatus: str(),
-    filingStatus: str(),
-    stateMachineState: str(),
-    planStartDate: ts(),
-    isCharterClean: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objFiberProvenance = defineObject({
-  apiName: "FiberProvenance",
-  displayName: "Fiber Provenance",
-  pluralDisplayName: "Fiber Provenances",
-  description: "A provenance chain record for industrial hemp fiber, tracking cultivation source, processing steps, and supply chain integrity.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    fiberGrade: str(),
-    cultivationSource: str(),
-    processingSteps: str(),
-    supplyChainIntegrityScore: dbl(),
-    provenanceTimestamp: ts(),
-    isChainVerified: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    catalogDate: ts(),
+    materialSource: str(),
+    preservationStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -208,84 +263,32 @@ export const objRiteSupplyChain = defineObject({
   apiName: "RiteSupplyChain",
   displayName: "Rite Supply Chain",
   pluralDisplayName: "Rite Supply Chains",
-  description: "A supply chain record for ritual hemp materials, connecting heritage records, ritual artifacts, and fiber provenance through ceremonial supply pathways.",
+  description: "A supply pathway for ritual hemp materials, connecting cultivar through processing to artifact production under charter-clean governance.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    supplyPathwayName: str(),
-    ritualCalendarEvent: str(),
-    supplyVolume: int(),
-    lastSupplyDate: ts(),
-    isCeremoniallyApproved: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    pathwayState: str(),
+    supplyVolumeGrams: dbl(),
+    approvalGatePassed: bool(),
+    initiationDate: ts(),
+    expectedFulfillmentDate: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkCultivarHeritageLink = defineLink({
-  apiName: "cultivarHeritageLink",
+export const linkCultivatesCultivar = defineLink({
+  apiName: "cultivatesCultivar",
   one: {
-    object: objHempCultivar,
-    metadata: {
-      apiName: "heritageRecords",
-      displayName: "heritageRecords",
-      pluralDisplayName: "heritageRecords",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objHeritageRecord,
-    metadata: {
-      apiName: "cultivars",
-      displayName: "cultivars",
-      pluralDisplayName: "cultivars",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkHeritageRitualArtifactLink = defineLink({
-  apiName: "heritageRitualArtifactLink",
-  one: {
-    object: objHeritageRecord,
-    metadata: {
-      apiName: "ritualArtifacts",
-      displayName: "ritualArtifacts",
-      pluralDisplayName: "ritualArtifacts",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objRitualArtifact,
-    metadata: {
-      apiName: "heritageRecords",
-      displayName: "heritageRecords",
-      pluralDisplayName: "heritageRecords",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkCultivarLicensePlanLink = defineLink({
-  apiName: "cultivarLicensePlanLink",
-  one: {
-    object: objHempCultivar,
-    metadata: {
-      apiName: "licensePlans",
-      displayName: "licensePlans",
-      pluralDisplayName: "licensePlans",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
     object: objCultivationLicensePlan,
     metadata: {
       apiName: "cultivars",
@@ -294,142 +297,167 @@ export const linkCultivarLicensePlanLink = defineLink({
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkFiberProvenanceRiteSupplyLink = defineLink({
-  apiName: "fiberProvenanceRiteSupplyLink",
-  one: {
-    object: objFiberProvenance,
-    metadata: {
-      apiName: "riteSupplyChains",
-      displayName: "riteSupplyChains",
-      pluralDisplayName: "riteSupplyChains",
-      visibility: "NORMAL",
-    },
-  },
   toMany: {
-    object: objRiteSupplyChain,
+    object: objHempCultivar,
     metadata: {
-      apiName: "fiberProvenances",
-      displayName: "fiberProvenances",
-      pluralDisplayName: "fiberProvenances",
+      apiName: "licensePlans",
+      displayName: "licensePlans",
+      pluralDisplayName: "licensePlans",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkRitualArtifactRiteSupplyLink = defineLink({
-  apiName: "ritualArtifactRiteSupplyLink",
+export const linkTracesFiberProvenance = defineLink({
+  apiName: "tracesFiberProvenance",
   one: {
     object: objRitualArtifact,
     metadata: {
-      apiName: "riteSupplyChains",
-      displayName: "riteSupplyChains",
-      pluralDisplayName: "riteSupplyChains",
+      apiName: "provenanceChains",
+      displayName: "provenanceChains",
+      pluralDisplayName: "provenanceChains",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objRiteSupplyChain,
+    object: objFiberProvenance,
     metadata: {
-      apiName: "ritualArtifacts",
-      displayName: "ritualArtifacts",
-      pluralDisplayName: "ritualArtifacts",
+      apiName: "artifacts",
+      displayName: "artifacts",
+      pluralDisplayName: "artifacts",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const actionRegisterHeritageCultivar = defineCreateObjectAction({
-  objectType: objHempCultivar,
-  apiName: "register-heritage-cultivar",
-  displayName: "Register Heritage Cultivar",
-  description: "Registers a new hemp cultivar with low-THC classification and heritage lineage metadata, gated by charter compliance checks.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    cultivarName: reqStr(),
-    thcContentPercent: reqDbl(),
-    heritageLineage: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
+export const linkDocumentsHeritage = defineLink({
+  apiName: "documentsHeritage",
+  one: {
+    object: objHeritageRecord,
+    metadata: {
+      apiName: "documentedCultivars",
+      displayName: "documentedCultivars",
+      pluralDisplayName: "documentedCultivars",
+      visibility: "NORMAL",
+    },
   },
+  toMany: {
+    object: objHempCultivar,
+    metadata: {
+      apiName: "heritageRecords",
+      displayName: "heritageRecords",
+      pluralDisplayName: "heritageRecords",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
 });
 
-export const actionIngestHeritageRecord = defineCreateObjectAction({
-  objectType: objHeritageRecord,
-  apiName: "ingest-heritage-record",
-  displayName: "Ingest Heritage Record",
-  description: "Ingests a new heritage record from archival sources, triggering verification workflow and linking to associated cultivars.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    historicalPeriod: reqStr(),
-    culturalSignificance: reqStr(),
-    archiveReference: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
+export const linkFeedsRiteSupply = defineLink({
+  apiName: "feedsRiteSupply",
+  one: {
+    object: objHempCultivar,
+    metadata: {
+      apiName: "supplyPathways",
+      displayName: "supplyPathways",
+      pluralDisplayName: "supplyPathways",
+      visibility: "NORMAL",
+    },
   },
+  toMany: {
+    object: objRiteSupplyChain,
+    metadata: {
+      apiName: "sourceCultivars",
+      displayName: "sourceCultivars",
+      pluralDisplayName: "sourceCultivars",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
 });
 
-export const actionCatalogRitualArtifact = defineCreateObjectAction({
-  objectType: objRitualArtifact,
-  apiName: "catalog-ritual-artifact",
-  displayName: "Catalog Ritual Artifact",
-  description: "Creates a new ritual artifact catalog entry with provenance, ceremonial context, and heritage record linkage.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    artifactName: reqStr(),
-    ritualFunction: reqStr(),
-    materialProvenance: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
+export const linkFulfillsRiteSupply = defineLink({
+  apiName: "fulfillsRiteSupply",
+  one: {
+    object: objRiteSupplyChain,
+    metadata: {
+      apiName: "producedArtifacts",
+      displayName: "producedArtifacts",
+      pluralDisplayName: "producedArtifacts",
+      visibility: "NORMAL",
+    },
   },
+  toMany: {
+    object: objRitualArtifact,
+    metadata: {
+      apiName: "supplyPathways",
+      displayName: "supplyPathways",
+      pluralDisplayName: "supplyPathways",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "nusaRitualHempHeritageToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "nusaRitualHempHeritageGovernedRecords",
+      displayName: "nusaRitualHempHeritageGovernedRecords",
+      pluralDisplayName: "nusaRitualHempHeritageGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objCultivationLicensePlan,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "nusaRitualHempHeritageToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "nusaRitualHempHeritageDomainItems",
+      displayName: "nusaRitualHempHeritageDomainItems",
+      pluralDisplayName: "nusaRitualHempHeritageDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objCultivationLicensePlan,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
 export const actionAdvanceLicensePlanState = defineCreateObjectAction({
   objectType: objCultivationLicensePlan,
   apiName: "advance-license-plan-state",
   displayName: "Advance License Plan State",
-  description: "Transitions the cultivation license plan state machine to the next state, enforcing charter gates and signature requirements.",
+  description: "Transitions a cultivation license plan to the next state in its state machine, enforcing charter gate checks and member-principal authorization.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    licenseTier: reqStr(),
-    charterComplianceStatus: reqStr(),
-    filingStatus: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionVerifyFiberProvenanceChain = defineCreateObjectAction({
-  objectType: objFiberProvenance,
-  apiName: "verify-fiber-provenance-chain",
-  displayName: "Verify Fiber Provenance Chain",
-  description: "Initiates verification of the full fiber provenance chain, updating integrity score and chain verification status.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    fiberGrade: reqStr(),
-    cultivationSource: reqStr(),
-    processingSteps: reqStr(),
+    planState: reqStr(),
+    thcCeilingPercent: reqDbl(),
+    cultivationAreaHectares: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -442,13 +470,89 @@ export const actionApproveRiteSupplyPathway = defineCreateObjectAction({
   objectType: objRiteSupplyChain,
   apiName: "approve-rite-supply-pathway",
   displayName: "Approve Rite Supply Pathway",
-  description: "Approves a ceremonial supply pathway for use, validating charter compliance and linking to approved ritual artifacts and fiber provenances.",
+  description: "Approves a rite supply pathway after verifying charter-clean compliance, egress posture, and cultivation license plan alignment.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    supplyPathwayName: reqStr(),
-    ritualCalendarEvent: reqStr(),
-    supplyVolume: reqInt(),
+    pathwayState: reqStr(),
+    supplyVolumeGrams: reqDbl(),
+    approvalGatePassed: reqBool(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionCatalogRitualArtifact = defineCreateObjectAction({
+  objectType: objRitualArtifact,
+  apiName: "catalog-ritual-artifact",
+  displayName: "Catalog Ritual Artifact",
+  description: "Registers a new ritual artifact into the ontology with material source, heritage linkage, and preservation classification.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    artifactType: reqStr(),
+    ritualFunction: reqStr(),
+    catalogDate: reqTs(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionIngestHeritageRecord = defineCreateObjectAction({
+  objectType: objHeritageRecord,
+  apiName: "ingest-heritage-record",
+  displayName: "Ingest Heritage Record",
+  description: "Ingests a new heritage record from an external archive source, validating historical period classification and cross-reference integrity.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    sourceArchive: reqStr(),
+    historicalPeriod: reqStr(),
+    ingestionDate: reqTs(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionRegisterHeritageCultivar = defineCreateObjectAction({
+  objectType: objHempCultivar,
+  apiName: "register-heritage-cultivar",
+  displayName: "Register Heritage Cultivar",
+  description: "Registers a new hemp cultivar with heritage significance classification, THC ceiling, and fiber yield metadata.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    cultivarName: reqStr(),
+    heritageSignificance: reqStr(),
+    thcCeilingPercent: reqDbl(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionVerifyFiberProvenanceChain = defineCreateObjectAction({
+  objectType: objFiberProvenance,
+  apiName: "verify-fiber-provenance-chain",
+  displayName: "Verify Fiber Provenance Chain",
+  description: "Executes cryptographic verification of the full fiber provenance chain, updating the verification digest and chain status.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    originPrefecture: reqStr(),
+    processingStage: reqStr(),
+    chainVerified: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

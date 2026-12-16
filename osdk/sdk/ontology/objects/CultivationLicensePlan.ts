@@ -2,6 +2,8 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { HempCultivar } from './HempCultivar.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,37 +19,53 @@ import type {
 
 export namespace CultivationLicensePlan {
   export type PropertyKeys =
-    | 'charterComplianceStatus'
+    | 'canonicalTargetId'
+    | 'charterGatePassed'
     | 'createdAt'
+    | 'cultivationAreaHectares'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'filingStatus'
+    | 'filingDate'
     | 'governanceStatus'
-    | 'isCharterClean'
-    | 'licenseTier'
-    | 'planStartDate'
-    | 'stateMachineState'
+    | 'ontologyVerificationState'
+    | 'planState'
+    | 'repositoryAnchorId'
+    | 'thcCeilingPercent'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly cultivars: $SingleLinkAccessor<HempCultivar>;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly cultivars: HempCultivar.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CharterComplianceStatus'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly charterComplianceStatus: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CharterGatePassed'
+     */
+    readonly charterGatePassed: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CultivationAreaHectares'
+     */
+    readonly cultivationAreaHectares: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -69,9 +87,9 @@ export namespace CultivationLicensePlan {
     /**
      *   property status: active
      *
-     *   display name: 'FilingStatus'
+     *   display name: 'FilingDate'
      */
-    readonly filingStatus: $PropType['string'] | undefined;
+    readonly filingDate: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -81,27 +99,27 @@ export namespace CultivationLicensePlan {
     /**
      *   property status: active
      *
-     *   display name: 'IsCharterClean'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isCharterClean: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LicenseTier'
+     *   display name: 'PlanState'
      */
-    readonly licenseTier: $PropType['string'] | undefined;
+    readonly planState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PlanStartDate'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly planStartDate: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StateMachineState'
+     *   display name: 'ThcCeilingPercent'
      */
-    readonly stateMachineState: $PropType['string'] | undefined;
+    readonly thcCeilingPercent: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -144,7 +162,7 @@ export interface CultivationLicensePlan extends $ObjectTypeDefinition {
     strictProps: CultivationLicensePlan.StrictProps;
     requiredProps: 'entityId';
     apiName: 'CultivationLicensePlan';
-    description: 'A state-machine-gated plan for low-THC cultivation revival, tracking license tier, charter compliance, and member-principal filing status.';
+    description: 'A member-principal-gated low-THC cultivation-revival plan filed under the 2023 reform, tracked through a state machine from draft to approved.';
     displayName: 'Cultivation License Plan';
     icon: {
       type: 'blueprint';
@@ -153,13 +171,15 @@ export interface CultivationLicensePlan extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      cultivars: $ObjectMetadata.Link<HempCultivar, false>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      cultivars: $ObjectMetadata.Link<HempCultivar, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -168,15 +188,27 @@ export interface CultivationLicensePlan extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CharterComplianceStatus'
+       *   display name: 'CanonicalTargetId'
        */
-      charterComplianceStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CharterGatePassed'
+       */
+      charterGatePassed: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CultivationAreaHectares'
+       */
+      cultivationAreaHectares: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -198,9 +230,9 @@ export interface CultivationLicensePlan extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FilingStatus'
+       *   display name: 'FilingDate'
        */
-      filingStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      filingDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -210,27 +242,27 @@ export interface CultivationLicensePlan extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsCharterClean'
+       *   display name: 'OntologyVerificationState'
        */
-      isCharterClean: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LicenseTier'
+       *   display name: 'PlanState'
        */
-      licenseTier: $PropertyDef<'string', 'nullable', 'single'>;
+      planState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PlanStartDate'
+       *   display name: 'RepositoryAnchorId'
        */
-      planStartDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StateMachineState'
+       *   display name: 'ThcCeilingPercent'
        */
-      stateMachineState: $PropertyDef<'string', 'nullable', 'single'>;
+      thcCeilingPercent: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -14,8 +14,10 @@ export * as $Interfaces from './ontology/interfaces.js';
 export {
   CultivationLicensePlan,
   FiberProvenance,
+  RepositoryAnchor,
   HempCultivar,
   HeritageRecord,
+  SekaiShushuDomain,
   RiteSupplyChain,
   RitualArtifact,
 } from './ontology/objects.js';
